@@ -1,6 +1,7 @@
 #include "Maze.h"
 #include "GraphicAllegro5.h"
 #include "Bfs.h"
+#include "BruteForce.h"
 
 GraphicAllegro5 graphic(1024, 768);
 
@@ -38,6 +39,21 @@ int main()
             else
             {
                 std::cout << "Pas de solution trouvee !" << std::endl;
+            }
+        }
+
+        if (graphic.keyGet(ALLEGRO_KEY_B))
+        {
+            auto resultat = bruteForce(m, 12); // profondeur max = 12 coups
+            if (resultat.solutionTrouvee)
+            {
+                std::cout << "Brute force : solution en " << resultat.solution.size()
+                           << " coups (" << resultat.nbEtatsExplores << " etats explores)" << std::endl;
+                m.playSolution(graphic, resultat.solution);
+            }
+            else
+            {
+                std::cout << "Brute force : pas de solution trouvee (augmente profondeurMax)" << std::endl;
             }
         }
 
