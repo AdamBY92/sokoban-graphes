@@ -11,6 +11,15 @@ Maze::Maze(const std::string& levelPath)
 
     while (std::getline(iss, line))
     {
+        // Retire un eventuel '\r' en fin de ligne (fichiers de niveaux
+        // sauvegardes avec des fins de ligne Windows CRLF) : std::getline
+        // ne retire que le '\n', pas le '\r', ce qui fausserait la largeur
+        // reelle de la grille.
+        if (!line.empty() && line.back() == '\r')
+        {
+            line.pop_back();
+        }
+
         lines.push_back(line);
         this->m_lig++;
         this->m_col = (this->m_col < line.size() ? line.size() : this->m_col);

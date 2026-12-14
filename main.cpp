@@ -2,6 +2,7 @@
 #include "GraphicAllegro5.h"
 #include "Bfs.h"
 #include "BruteForce.h"
+#include "DeadlockDetector.h"
 
 GraphicAllegro5 graphic(1024, 768);
 
@@ -9,6 +10,7 @@ int main()
 {
     const std::string level = "levels/Easy1.txt";
     Maze m(level);
+    auto casesMortes = detecterCasesMortes(m);
 
     graphic.show();
 
@@ -55,6 +57,14 @@ int main()
             {
                 std::cout << "Brute force : pas de solution trouvee (augmente profondeurMax)" << std::endl;
             }
+        }
+
+        if (graphic.keyGet(ALLEGRO_KEY_D))
+        {
+            if (estEnDeadlock(m, casesMortes))
+                std::cout << "DEADLOCK detecte ! Une caisse est coincee." << std::endl;
+            else
+                std::cout << "Pas de deadlock pour l'instant." << std::endl;
         }
 
         if (graphic.keyGet(ALLEGRO_KEY_R))
