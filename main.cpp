@@ -1,5 +1,6 @@
 #include "Maze.h"
 #include "GraphicAllegro5.h"
+#include "Bfs.h"
 
 GraphicAllegro5 graphic(1024, 768);
 
@@ -27,10 +28,17 @@ int main()
 
         if (graphic.keyGet(ALLEGRO_KEY_P))
         {
-            // Solution of the Easy1 level, just for test
-            /// Attention : Il est interdit de "hard coder" les solutions des niveaux...
-            const std::vector<char> moves = {BOTTOM, RIGHT, RIGHT, RIGHT, RIGHT, RIGHT, RIGHT, TOP, RIGHT, BOTTOM};
-            m.playSolution(graphic, moves);
+            auto resultat = bfs(m);
+            if (resultat.solutionTrouvee)
+            {
+                std::cout << "Solution trouvee en " << resultat.solution.size()
+                           << " coups (" << resultat.nbEtatsExplores << " etats explores)" << std::endl;
+                m.playSolution(graphic, resultat.solution);
+            }
+            else
+            {
+                std::cout << "Pas de solution trouvee !" << std::endl;
+            }
         }
 
         if (graphic.keyGet(ALLEGRO_KEY_R))
