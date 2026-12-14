@@ -70,7 +70,13 @@ class Maze
         unsigned int getNbLines() const { return this->m_lig; }
         unsigned int getNbCols() const { return this->m_col; }
 
+
         const std::pair<int, int>& getPlayerPosition() const { return this->m_playerPosition; }
+
+        // Utile pour le Noeud (etat du jeu) : liste de toutes les positions de caisses
+        std::vector<std::pair<int, int>> getBoxPositions() const;
+        // Utile pour les heuristiques (distance aux buts)
+        std::vector<std::pair<int, int>> getGoalPositions() const;
 };
 
 #endif // MAZE_H_INCLUDED

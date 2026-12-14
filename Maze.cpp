@@ -229,3 +229,41 @@ void Maze::playSolution(GraphicAllegro5& g, const std::vector<char>& movesSoluti
         g.display();
     }
 }
+
+std::vector<std::pair<int, int>> Maze::getBoxPositions() const
+{
+    std::vector<std::pair<int, int>> boxes;
+
+    for (unsigned int i = 0; i < this->m_field.size(); ++i)
+    {
+        for (unsigned int j = 0; j < this->m_field[i].size(); ++j)
+        {
+            const auto s = this->m_field[i][j];
+            if (s.sprite == SpriteType::BOX || s.sprite == SpriteType::BOX_PLACED)
+            {
+                boxes.push_back(std::make_pair((int)i, (int)j));
+            }
+        }
+    }
+
+    return boxes;
+}
+
+std::vector<std::pair<int, int>> Maze::getGoalPositions() const
+{
+    std::vector<std::pair<int, int>> goals;
+
+    for (unsigned int i = 0; i < this->m_field.size(); ++i)
+    {
+        for (unsigned int j = 0; j < this->m_field[i].size(); ++j)
+        {
+            const auto s = this->m_field[i][j];
+            if (s.sprite == SpriteType::GOAL || s.sprite == SpriteType::BOX_PLACED)
+            {
+                goals.push_back(std::make_pair((int)i, (int)j));
+            }
+        }
+    }
+
+    return goals;
+}
