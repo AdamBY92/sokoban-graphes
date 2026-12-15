@@ -3,7 +3,7 @@
 #include <queue>
 #include <unordered_set>
 
-ResultatRecherche bfs(const Maze& mazeInitial)
+ResultatRecherche bfs(Maze& mazeInitial)
 {
     ResultatRecherche resultat;
 

@@ -1,18 +1,19 @@
 #include "DeadlockDetector.h"
 
-std::vector<std::pair<int, int>> detecterCasesMortes(const Maze& maze)
+// Hors du plateau = considere comme un mur (securite, normalement les
+// niveaux sont toujours entoures de murs). Fonction normale (pas de lambda,
+// pas vu en cours).
+static bool estMur(Maze& maze, int nbLig, int nbCol, int i, int j)
 {
-    const int nbLig = (int)maze.getNbLines();
-    const int nbCol = (int)maze.getNbCols();
+    if (i < 0 || j < 0 || i >= nbLig || j >= nbCol)
+        return true;
+    return maze.isWall({i, j});
+}
 
-    // Hors du plateau = considere comme un mur (securite, normalement
-    // les niveaux sont toujours entoures de murs)
-    auto estMur = [&](int i, int j) -> bool
-    {
-        if (i < 0 || j < 0 || i >= nbLig || j >= nbCol)
-            return true;
-        return maze.isWall({i, j});
-    };
+std::vector<std::pair<int, int>> detecterCasesMortes(Maze& maze)
+{
+    int nbLig = (int)maze.getNbLines();
+    int nbCol = (int)maze.getNbCols();
 
     // Grille des cases mortes (pour eviter les doublons / recalculs)
     std::vector<std::vector<bool>> morte(nbLig, std::vector<bool>(nbCol, false));
@@ -26,8 +27,8 @@ std::vector<std::pair<int, int>> detecterCasesMortes(const Maze& maze)
             if (maze.isWall({i, j}) || maze.isGoal({i, j}))
                 continue;
 
-            const bool bloqueVertical   = estMur(i - 1, j) || estMur(i + 1, j);
-            const bool bloqueHorizontal = estMur(i, j - 1) || estMur(i, j + 1);
+            bool bloqueVertical   = estMur(maze, nbLig, nbCol, i - 1, j) || estMur(maze, nbLig, nbCol, i + 1, j);
+            bool bloqueHorizontal = estMur(maze, nbLig, nbCol, i, j - 1) || estMur(maze, nbLig, nbCol, i, j + 1);
 
             if (bloqueVertical && bloqueHorizontal)
             {
@@ -36,12 +37,7 @@ std::vector<std::pair<int, int>> detecterCasesMortes(const Maze& maze)
         }
     }
 
-    // 2) Deadlock le LONG D'UN MUR : une caisse collee contre un mur
-    //    (un seul axe bloque, par ex. mur au-dessus sur toute la rangee)
-    //    peut glisser le long de ce mur, mais si AUCUN but ne se trouve
-    //    nulle part sur ce segment, elle ne pourra jamais s'en echapper :
-    //    tout le segment est alors mort, pas seulement les coins.
-
+    // 2) Deadlock le LONG D'UN MUR
     // --- Segments HORIZONTAUX (rangees bloquees par un mur au-dessus OU en-dessous) ---
     for (int i = 0; i < nbLig; ++i)
     {
@@ -60,8 +56,8 @@ std::vector<std::pair<int, int>> detecterCasesMortes(const Maze& maze)
 
             for (int jj = j0; jj <= j1; ++jj)
             {
-                if (!estMur(i - 1, jj)) toutMurAuDessus  = false;
-                if (!estMur(i + 1, jj)) toutMurEnDessous = false;
+                if (!estMur(maze, nbLig, nbCol, i - 1, jj)) toutMurAuDessus  = false;
+                if (!estMur(maze, nbLig, nbCol, i + 1, jj)) toutMurEnDessous = false;
                 if (maze.isGoal({i, jj})) contientBut = true;
             }
 
@@ -94,8 +90,8 @@ std::vector<std::pair<int, int>> detecterCasesMortes(const Maze& maze)
 
             for (int ii = i0; ii <= i1; ++ii)
             {
-                if (!estMur(ii, j - 1)) toutMurAGauche = false;
-                if (!estMur(ii, j + 1)) toutMurADroite = false;
+                if (!estMur(maze, nbLig, nbCol, ii, j - 1)) toutMurAGauche = false;
+                if (!estMur(maze, nbLig, nbCol, ii, j + 1)) toutMurADroite = false;
                 if (maze.isGoal({ii, j})) contientBut = true;
             }
 
@@ -124,15 +120,15 @@ std::vector<std::pair<int, int>> detecterCasesMortes(const Maze& maze)
     return casesMortes;
 }
 
-bool estEnDeadlock(const Maze& maze, const std::vector<std::pair<int, int>>& casesMortes)
+bool estEnDeadlock(Maze& maze, std::vector<std::pair<int, int>>& casesMortes)
 {
-    for (const auto& caisse : maze.getBoxPositions())
+    for (auto caisse : maze.getBoxPositions())
     {
         // Si la caisse est deja sur un but, elle n'est pas en deadlock
         if (maze.isGoal(caisse))
             continue;
 
-        for (const auto& caseMorte : casesMortes)
+        for (auto caseMorte : casesMortes)
         {
             if (caisse == caseMorte)
                 return true;

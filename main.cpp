@@ -11,7 +11,7 @@ GraphicAllegro5 graphic(1024, 768);
 
 int main()
 {
-    const std::string level = "levels/Easy1.txt";
+    std::string level = "levels/Easy1.txt";
     Maze m(level);
     auto casesMortes = detecterCasesMortes(m);
     m.setCasesMortes(casesMortes); // pour qu'elles s'affichent en rouge

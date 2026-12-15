@@ -38,7 +38,7 @@ static bool explorerBruteForce(Maze& maze, std::vector<char>& chemin, unsigned i
     return false;
 }
 
-ResultatRecherche bruteForce(const Maze& mazeInitial, unsigned int profondeurMax)
+ResultatRecherche bruteForce(Maze& mazeInitial, unsigned int profondeurMax)
 {
     ResultatRecherche resultat;
     std::vector<char> chemin;

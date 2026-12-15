@@ -16,7 +16,7 @@ enum class SpriteType : unsigned char
     BOX = '$', BOX_PLACED = '*', GOAL = '.'
 };
 
-const std::vector<std::pair<int,int>> neighbours = {
+std::vector<std::pair<int,int>> neighbours = {
     {-1, 0}, // N (top)
     {1, 0}, // S (bottom)
     {0, -1}, // O (left)
@@ -50,39 +50,40 @@ class Maze
 
     public:
 
-        Maze(const std::string& levelPath);
+        Maze(std::string levelPath);
         ~Maze() = default;
 
         bool updatePlayer(char dir);
 
-        bool isWall(const std::pair<int, int>& position) const;
-        bool isBox(const std::pair<int, int>& position) const;
-        bool isGoal(const std::pair<int, int>& position) const;
-        bool isFree(const std::pair<int, int>& position) const;
+        // Petits types (juste 2 int) : on les passe par VALEUR (copie),
+        // pas besoin de reference ni de const pour ca, c'est plus simple.
+        bool isWall(std::pair<int, int> position);
+        bool isBox(std::pair<int, int> position);
+        bool isGoal(std::pair<int, int> position);
+        bool isFree(std::pair<int, int> position);
 
-        bool pushBox(const std::pair<int, int>& position, char dir);
+        bool pushBox(std::pair<int, int> position, char dir);
 
-        bool isSolution() const;
+        bool isSolution();
         void generate(int nbLig, int nbCol);
 
-        void playSolution(GraphicAllegro5& g, const std::vector<char>& movesSolution);
-        void draw(GraphicAllegro5& g) const;
+        void playSolution(GraphicAllegro5& g, std::vector<char>& movesSolution);
+        void draw(GraphicAllegro5& g);
 
         // Pour l'affichage : on donne a Maze la liste des cases mortes
         // (calculee une fois par detecterCasesMortes), et draw() les
         // dessinera en rouge a chaque frame.
-        void setCasesMortes(const std::vector<std::pair<int, int>>& casesMortes);
+        void setCasesMortes(std::vector<std::pair<int, int>>& casesMortes);
 
-        unsigned int getNbLines() const { return this->m_lig; }
-        unsigned int getNbCols() const { return this->m_col; }
+        unsigned int getNbLines() { return this->m_lig; }
+        unsigned int getNbCols() { return this->m_col; }
 
-
-        const std::pair<int, int>& getPlayerPosition() const { return this->m_playerPosition; }
+        std::pair<int, int>& getPlayerPosition() { return this->m_playerPosition; }
 
         // Utile pour le Noeud (etat du jeu) : liste de toutes les positions de caisses
-        std::vector<std::pair<int, int>> getBoxPositions() const;
+        std::vector<std::pair<int, int>> getBoxPositions();
         // Utile pour les heuristiques (distance aux buts)
-        std::vector<std::pair<int, int>> getGoalPositions() const;
+        std::vector<std::pair<int, int>> getGoalPositions();
 };
 
 #endif // MAZE_H_INCLUDED

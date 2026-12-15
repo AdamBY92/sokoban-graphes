@@ -3,7 +3,7 @@
 #include <fstream>
 #include <exception>
 
-Maze::Maze(const std::string& levelPath)
+Maze::Maze(std::string levelPath)
 {
     std::vector<std::string> lines;
     std::string line;
@@ -31,7 +31,6 @@ Maze::Maze(const std::string& levelPath)
     {
         for (unsigned int i=0; i<lines.size(); i++)
         {
-            //std::cout << "Maze::load => Reading : " << lines[i] << std::endl;
             for (unsigned int j=0; j<this->m_col; j++)
             {
                 if (j < lines[i].size())
@@ -67,11 +66,11 @@ Maze::Maze(const std::string& levelPath)
     }
 }
 
-void Maze::draw(GraphicAllegro5& g) const
+void Maze::draw(GraphicAllegro5& g)
 {
     // Cases mortes en rouge (demande du prof) : dessinees en premier,
     // pour que les sprites (mur, caisse, but...) restent visibles par-dessus.
-    for (const auto& caseMorte : this->m_casesMortes)
+    for (auto caseMorte : this->m_casesMortes)
     {
         g.drawRect(caseMorte.second, caseMorte.first,
                    caseMorte.second + 1, caseMorte.first + 1,
@@ -82,7 +81,7 @@ void Maze::draw(GraphicAllegro5& g) const
     {
         for (unsigned int j=0; j<this->m_field[i].size(); ++j)
         {
-            const auto s = this->m_field[i][j];
+            auto s = this->m_field[i][j];
             if (s.sprite == SpriteType::WALL) {
                 g.drawT(g.getSprite(BITMAP_WALL), j, i);
             }
@@ -101,7 +100,7 @@ void Maze::draw(GraphicAllegro5& g) const
     g.drawT(g.getSpritePlayer(this->m_playerDirection), this->m_playerPosition.second, this->m_playerPosition.first);
 }
 
-bool Maze::isWall(const std::pair<int, int>& position) const
+bool Maze::isWall(std::pair<int, int> position)
 {
     if (this->m_field[position.first][position.second].sprite == SpriteType::WALL)
     {
@@ -111,7 +110,7 @@ bool Maze::isWall(const std::pair<int, int>& position) const
     return false;
 }
 
-bool Maze::isBox(const std::pair<int, int>& position) const
+bool Maze::isBox(std::pair<int, int> position)
 {
     if (this->m_field[position.first][position.second].sprite == SpriteType::BOX
         || this->m_field[position.first][position.second].sprite == SpriteType::BOX_PLACED)
@@ -122,7 +121,7 @@ bool Maze::isBox(const std::pair<int, int>& position) const
     return false;
 }
 
-bool Maze::isGoal(const std::pair<int, int>& position) const
+bool Maze::isGoal(std::pair<int, int> position)
 {
     if (this->m_field[position.first][position.second].sprite == SpriteType::GOAL
         || this->m_field[position.first][position.second].sprite == SpriteType::BOX_PLACED)
@@ -133,7 +132,7 @@ bool Maze::isGoal(const std::pair<int, int>& position) const
     return false;
 }
 
-bool Maze::isFree(const std::pair<int, int>& position) const
+bool Maze::isFree(std::pair<int, int> position)
 {
     if (this->m_field[position.first][position.second].sprite == SpriteType::GROUND
         || this->m_field[position.first][position.second].sprite == SpriteType::GOAL)
@@ -144,14 +143,14 @@ bool Maze::isFree(const std::pair<int, int>& position) const
     return false;
 }
 
-bool Maze::isSolution() const
+bool Maze::isSolution()
 {
     // Check if all boxes are on goals
     for (unsigned int i=0; i<this->m_field.size(); ++i)
     {
         for (unsigned int j=0; j<this->m_field[i].size(); ++j)
         {
-            const auto s = this->m_field[i][j];
+            auto s = this->m_field[i][j];
             if (s.sprite == SpriteType::BOX)
             {
                 // One box is not placed on a goal
@@ -163,7 +162,7 @@ bool Maze::isSolution() const
     return true;
 }
 
-bool Maze::pushBox(const std::pair<int, int>& position, char dir)
+bool Maze::pushBox(std::pair<int, int> position, char dir)
 {
     auto newPosition = position;
     newPosition.first += neighbours[dir].first;
@@ -237,9 +236,9 @@ bool Maze::updatePlayer(char dir)
     return false;
 }
 
-void Maze::playSolution(GraphicAllegro5& g, const std::vector<char>& movesSolution)
+void Maze::playSolution(GraphicAllegro5& g, std::vector<char>& movesSolution)
 {
-    for (const auto& move : movesSolution)
+    for (auto move : movesSolution)
     {
         g.clear();
         this->updatePlayer(move);
@@ -248,7 +247,7 @@ void Maze::playSolution(GraphicAllegro5& g, const std::vector<char>& movesSoluti
     }
 }
 
-std::vector<std::pair<int, int>> Maze::getBoxPositions() const
+std::vector<std::pair<int, int>> Maze::getBoxPositions()
 {
     std::vector<std::pair<int, int>> boxes;
 
@@ -256,7 +255,7 @@ std::vector<std::pair<int, int>> Maze::getBoxPositions() const
     {
         for (unsigned int j = 0; j < this->m_field[i].size(); ++j)
         {
-            const auto s = this->m_field[i][j];
+            auto s = this->m_field[i][j];
             if (s.sprite == SpriteType::BOX || s.sprite == SpriteType::BOX_PLACED)
             {
                 boxes.push_back(std::make_pair((int)i, (int)j));
@@ -267,12 +266,12 @@ std::vector<std::pair<int, int>> Maze::getBoxPositions() const
     return boxes;
 }
 
-void Maze::setCasesMortes(const std::vector<std::pair<int, int>>& casesMortes)
+void Maze::setCasesMortes(std::vector<std::pair<int, int>>& casesMortes)
 {
     this->m_casesMortes = casesMortes;
 }
 
-std::vector<std::pair<int, int>> Maze::getGoalPositions() const
+std::vector<std::pair<int, int>> Maze::getGoalPositions()
 {
     std::vector<std::pair<int, int>> goals;
 
@@ -280,7 +279,7 @@ std::vector<std::pair<int, int>> Maze::getGoalPositions() const
     {
         for (unsigned int j = 0; j < this->m_field[i].size(); ++j)
         {
-            const auto s = this->m_field[i][j];
+            auto s = this->m_field[i][j];
             if (s.sprite == SpriteType::GOAL || s.sprite == SpriteType::BOX_PLACED)
             {
                 goals.push_back(std::make_pair((int)i, (int)j));

@@ -38,28 +38,20 @@
 			<Add option="dll/allegro_primitives-5.2.dll" />
 			<Add option="dll/allegro-5.2.dll" />
 		</Linker>
-<<<<<<< HEAD
-=======
 		<Unit filename="AStar.cpp" />
 		<Unit filename="AStar.h" />
 		<Unit filename="BestFirst.cpp" />
 		<Unit filename="BestFirst.h" />
->>>>>>> f7041677b175284c843d97b9392f446d2fce18e1
 		<Unit filename="Bfs.cpp" />
 		<Unit filename="Bfs.h" />
 		<Unit filename="BruteForce.cpp" />
 		<Unit filename="BruteForce.h" />
 		<Unit filename="DeadlockDetector.cpp" />
 		<Unit filename="DeadlockDetector.h" />
-<<<<<<< HEAD
-=======
 		<Unit filename="Dfs.cpp" />
 		<Unit filename="Dfs.h" />
 		<Unit filename="Heuristique.cpp" />
 		<Unit filename="Heuristique.h" />
-		<Unit filename="Noeud.h" />
-		<Unit filename="ResultatRecherche.h" />
->>>>>>> f7041677b175284c843d97b9392f446d2fce18e1
 		<Unit filename="GraphicAllegro5.cpp" />
 		<Unit filename="GraphicAllegro5.h" />
 		<Unit filename="Maze.cpp" />

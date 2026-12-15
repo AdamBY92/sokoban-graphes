@@ -3,11 +3,10 @@
 #include <stack>
 #include <unordered_set>
 
-ResultatRecherche dfs(const Maze& mazeInitial)
+ResultatRecherche dfs(Maze& mazeInitial)
 {
     ResultatRecherche resultat;
 
-    // Meme principe que le BFS d'Adam : un etat = plateau + chemin pour y arriver
     struct Etat
     {
         Maze maze;
@@ -21,7 +20,6 @@ ResultatRecherche dfs(const Maze& mazeInitial)
     visites.insert(depart);
     pile.push(Etat{mazeInitial, {}});
 
-    // TANT QUE (P != vide)
     while (!pile.empty())
     {
         Etat courant = pile.top();
@@ -35,7 +33,6 @@ ResultatRecherche dfs(const Maze& mazeInitial)
             return resultat;
         }
 
-        // On empile les voisins (TOP, BOTTOM, LEFT, RIGHT)
         for (char dir = 0; dir < DIRECTION_MAX; ++dir)
         {
             Maze suivant = courant.maze;
@@ -43,12 +40,12 @@ ResultatRecherche dfs(const Maze& mazeInitial)
             suivant.updatePlayer(dir);
 
             if (avant == suivant.getPlayerPosition())
-                continue; // coup impossible
+                continue;
 
             Noeud etatSuivant(suivant.getPlayerPosition(), suivant.getBoxPositions());
 
             if (!visites.insert(etatSuivant).second)
-                continue; // deja visite
+                continue;
 
             std::vector<char> nouveauChemin = courant.chemin;
             nouveauChemin.push_back(dir);
@@ -57,5 +54,5 @@ ResultatRecherche dfs(const Maze& mazeInitial)
         }
     }
 
-    return resultat; // pile vide : pas de solution
+    return resultat;
 }
