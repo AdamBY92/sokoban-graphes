@@ -5,6 +5,7 @@
 #include "DeadlockDetector.h"
 #include "Dfs.h"
 #include "AStar.h"
+#include "BestFirst.h"
 
 GraphicAllegro5 graphic(1024, 768);
 
@@ -73,6 +74,21 @@ int main()
             else
             {
                 std::cout << "DFS : pas de solution trouvee !" << std::endl;
+            }
+        }
+
+        if (graphic.keyGet(ALLEGRO_KEY_G))
+        {
+            auto resultat = bestFirstSearch(m);
+            if (resultat.solutionTrouvee)
+            {
+                std::cout << "Best First : solution en " << resultat.solution.size()
+                           << " coups (" << resultat.nbEtatsExplores << " etats explores)" << std::endl;
+                m.playSolution(graphic, resultat.solution);
+            }
+            else
+            {
+                std::cout << "Best First : pas de solution trouvee !" << std::endl;
             }
         }
 
