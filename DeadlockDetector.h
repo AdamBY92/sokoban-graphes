@@ -7,18 +7,19 @@
 
 // Detection de deadlock STATIQUE : on precalcule, une seule fois au debut
 // (avant meme de lancer un algo de recherche), la liste des "cases mortes"
-// du plateau = des cases ou, si une caisse y est poussee, elle ne pourra
-// PLUS JAMAIS etre deplacee (donc plus jamais amenee sur un but).
+// du plateau = des cases d'ou une caisse ne pourra PLUS JAMAIS atteindre
+// un but, quoi qu'on fasse.
 //
-// Regle utilisee (deadlock de coin, le classique en Sokoban) :
-// une caisse posee sur une case qui n'est pas un but est bloquee pour
-// toujours si son axe vertical ET son axe horizontal sont tous les deux
-// bloques par un mur adjacent :
-//   - mur au-dessus OU en-dessous => la caisse ne peut plus jamais bouger
-//     verticalement (dans les 2 cas le joueur ne peut pas se mettre sur
-//     la case manquante pour pousser)
-//   - mur a gauche OU a droite => pareil a l'horizontale
-// Si les 2 axes sont bloques en meme temps => case morte.
+// Deux regles utilisees :
+// 1) Deadlock de COIN : les 2 axes (vertical ET horizontal) sont bloques
+//    par un mur adjacent sur la case elle-meme (mur au-dessus OU en-dessous,
+//    ET mur a gauche OU a droite) => la caisse ne peut plus bouger du tout.
+// 2) Deadlock LE LONG D'UN MUR : un seul axe est bloque (ex: mur au-dessus),
+//    mais en regardant TOUT le segment de cases contre ce mur (borne par
+//    d'autres murs), si aucune de ces cases n'est un but, la caisse peut
+//    bien glisser le long du mur mais ne pourra JAMAIS s'en echapper pour
+//    atteindre un but ailleurs => tout le segment est mort, pas seulement
+//    les coins.
 std::vector<std::pair<int, int>> detecterCasesMortes(const Maze& maze);
 
 // Verifie si l'etat ACTUEL du plateau contient une caisse (pas encore sur
