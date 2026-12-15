@@ -38,6 +38,8 @@
 			<Add option="dll/allegro_primitives-5.2.dll" />
 			<Add option="dll/allegro-5.2.dll" />
 		</Linker>
+		<Unit filename="AStar.cpp" />
+		<Unit filename="AStar.h" />
 		<Unit filename="Bfs.cpp" />
 		<Unit filename="Bfs.h" />
 		<Unit filename="BruteForce.cpp" />

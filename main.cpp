@@ -4,6 +4,7 @@
 #include "BruteForce.h"
 #include "DeadlockDetector.h"
 #include "Dfs.h"
+#include "AStar.h"
 
 GraphicAllegro5 graphic(1024, 768);
 
@@ -72,6 +73,21 @@ int main()
             else
             {
                 std::cout << "DFS : pas de solution trouvee !" << std::endl;
+            }
+        }
+
+        if (graphic.keyGet(ALLEGRO_KEY_A))
+        {
+            auto resultat = aStar(m);
+            if (resultat.solutionTrouvee)
+            {
+                std::cout << "A* : solution en " << resultat.solution.size()
+                           << " coups (" << resultat.nbEtatsExplores << " etats explores)" << std::endl;
+                m.playSolution(graphic, resultat.solution);
+            }
+            else
+            {
+                std::cout << "A* : pas de solution trouvee !" << std::endl;
             }
         }
 
