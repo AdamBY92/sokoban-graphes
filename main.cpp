@@ -3,6 +3,7 @@
 #include "Bfs.h"
 #include "BruteForce.h"
 #include "DeadlockDetector.h"
+#include "Dfs.h"
 
 GraphicAllegro5 graphic(1024, 768);
 
@@ -56,6 +57,21 @@ int main()
             else
             {
                 std::cout << "Brute force : pas de solution trouvee (augmente profondeurMax)" << std::endl;
+            }
+        }
+
+        if (graphic.keyGet(ALLEGRO_KEY_F))
+        {
+            auto resultat = dfs(m);
+            if (resultat.solutionTrouvee)
+            {
+                std::cout << "DFS : solution en " << resultat.solution.size()
+                           << " coups (" << resultat.nbEtatsExplores << " etats explores)" << std::endl;
+                m.playSolution(graphic, resultat.solution);
+            }
+            else
+            {
+                std::cout << "DFS : pas de solution trouvee !" << std::endl;
             }
         }
 
