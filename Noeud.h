@@ -4,6 +4,8 @@
 #include <vector>
 #include <utility>
 #include <algorithm>
+#include <string>
+#include <sstream>
 #include <functional>
 
 // Un Noeud represente un ETAT du jeu a un instant T :
@@ -25,10 +27,24 @@ struct Noeud
         normalize();
     }
 
-    // Trie les caisses pour que l'ordre n'influence jamais la comparaison/le hash
+    // Trie les caisses pour que l'ordre n'influence jamais la comparaison/la cle
     void normalize()
     {
         std::sort(boxPositions.begin(), boxPositions.end());
+    }
+
+    // Transforme l'etat en une chaine de caracteres UNIQUE (comme vu en cours,
+    // exemple "Hello #i" avec un unordered_set<std::string>) :
+    // deux etats identiques donneront toujours exactement la meme chaine.
+    std::string cle() const
+    {
+        std::ostringstream oss;
+        oss << playerPosition.first << "," << playerPosition.second;
+        for (const auto& box : boxPositions)
+        {
+            oss << "|" << box.first << "," << box.second;
+        }
+        return oss.str();
     }
 
     bool operator==(const Noeud& other) const
@@ -44,28 +60,14 @@ struct Noeud
 };
 
 // Fonction de hash pour pouvoir mettre un Noeud dans un
-// std::unordered_set<Noeud, NoeudHash> ou std::unordered_map<Noeud, ..., NoeudHash>
+// std::unordered_set<Noeud, NoeudHash> ou std::unordered_map<Noeud, ..., NoeudHash>.
+// On reutilise simplement std::hash<std::string> (vu en cours) sur la cle() du Noeud :
+// pas besoin de reinventer une fonction de hash maison.
 struct NoeudHash
 {
     std::size_t operator()(const Noeud& n) const
     {
-        std::size_t h = std::hash<int>()(n.playerPosition.first);
-        hashCombine(h, n.playerPosition.second);
-
-        for (const auto& box : n.boxPositions)
-        {
-            hashCombine(h, box.first);
-            hashCombine(h, box.second);
-        }
-
-        return h;
-    }
-
-private:
-    // Classique "boost::hash_combine" pour melanger plusieurs valeurs dans un seul hash
-    static void hashCombine(std::size_t& seed, int value)
-    {
-        seed ^= std::hash<int>()(value) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+        return std::hash<std::string>()(n.cle());
     }
 };
 
