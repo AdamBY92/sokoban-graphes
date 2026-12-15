@@ -46,6 +46,8 @@
 		<Unit filename="DeadlockDetector.h" />
 		<Unit filename="Dfs.cpp" />
 		<Unit filename="Dfs.h" />
+		<Unit filename="Heuristique.cpp" />
+		<Unit filename="Heuristique.h" />
 		<Unit filename="Noeud.h" />
 		<Unit filename="ResultatRecherche.h" />
 		<Unit filename="GraphicAllegro5.cpp" />
