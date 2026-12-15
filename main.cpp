@@ -14,6 +14,7 @@ int main()
     const std::string level = "levels/Easy1.txt";
     Maze m(level);
     auto casesMortes = detecterCasesMortes(m);
+    m.setCasesMortes(casesMortes); // pour qu'elles s'affichent en rouge
 
     graphic.show();
 
@@ -119,6 +120,8 @@ int main()
         {
             // Reload the level
             m = Maze(level);
+            casesMortes = detecterCasesMortes(m); // meme niveau, mais on recalcule par securite
+            m.setCasesMortes(casesMortes);
         }
 
         // Display on screen (double buffer)

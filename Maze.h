@@ -46,6 +46,7 @@ class Maze
         std::pair<int, int> m_playerPosition;
         unsigned int m_lig = 0, m_col = 0; // size of field
         char m_playerDirection = RIGHT;
+        std::vector<std::pair<int, int>> m_casesMortes; // affichage en rouge
 
     public:
 
@@ -66,6 +67,11 @@ class Maze
 
         void playSolution(GraphicAllegro5& g, const std::vector<char>& movesSolution);
         void draw(GraphicAllegro5& g) const;
+
+        // Pour l'affichage : on donne a Maze la liste des cases mortes
+        // (calculee une fois par detecterCasesMortes), et draw() les
+        // dessinera en rouge a chaque frame.
+        void setCasesMortes(const std::vector<std::pair<int, int>>& casesMortes);
 
         unsigned int getNbLines() const { return this->m_lig; }
         unsigned int getNbCols() const { return this->m_col; }

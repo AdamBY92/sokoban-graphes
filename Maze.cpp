@@ -69,6 +69,15 @@ Maze::Maze(const std::string& levelPath)
 
 void Maze::draw(GraphicAllegro5& g) const
 {
+    // Cases mortes en rouge (demande du prof) : dessinees en premier,
+    // pour que les sprites (mur, caisse, but...) restent visibles par-dessus.
+    for (const auto& caseMorte : this->m_casesMortes)
+    {
+        g.drawRect(caseMorte.second, caseMorte.first,
+                   caseMorte.second + 1, caseMorte.first + 1,
+                   COLOR_RED, 1);
+    }
+
     for (unsigned int i=0; i<this->m_field.size(); ++i)
     {
         for (unsigned int j=0; j<this->m_field[i].size(); ++j)
@@ -256,6 +265,11 @@ std::vector<std::pair<int, int>> Maze::getBoxPositions() const
     }
 
     return boxes;
+}
+
+void Maze::setCasesMortes(const std::vector<std::pair<int, int>>& casesMortes)
+{
+    this->m_casesMortes = casesMortes;
 }
 
 std::vector<std::pair<int, int>> Maze::getGoalPositions() const
